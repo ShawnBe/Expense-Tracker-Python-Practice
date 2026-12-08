@@ -189,22 +189,3 @@ def main():
 
 if __name__ == "__main__":
    main()
-
-
-
-
-
-
-
-#get_user_input()
-#main()
-
-# tracker = ExpenseTracker()
-# tracker.add_expense("2026-11-10", 12.5, "Food", "Lunch")
-# tracker.add_expense("2026-11-10", 40.0, "Transport", "Bus pass")
-# tracker.list_expenses()
-
-#tracker = ExpenseTracker()
-#tracker.list_expenses()
-#tracker.add_expense("2026-11-11", 8.0, "Food", "Coffee")
-#tracker.list_expenses()
