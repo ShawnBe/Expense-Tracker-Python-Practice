@@ -153,29 +153,33 @@ def user_input_expense(tracker):
     while not is_date_valid:
         expense_date = input('Enter the date in the format YYYY-MM-DD : ')
         is_date_valid = validate_date(expense_date)
+    expense_date = datetime.strptime(expense_date,"%Y-%m-%d")
+    expense_date = expense_date.strftime("%Y-%m-%d")
     while not is_amount_valid:
         amount = input('Enter the expense amount (Must be greater than 0) : ')
         is_amount_valid = validate_amount(amount)
-        amount = float(amount)
     while not category:
         category = input('Enter the Category (Cannot be empty) : ').strip()
     while not description:
         description = input('Enter the Description (Cannot be empty) : ').strip()
 
+    amount = float(amount)
     tracker.add_expense(expense_date,amount,category,description)
+    print('\nExpense Added\n')
 
 
 def validate_date(expense_date):
     DATE_FORMAT = "%Y-%m-%d"
     try:
-        datetime.strptime(expense_date,DATE_FORMAT)
+        expense_date = datetime.strptime(expense_date,DATE_FORMAT)
         return True
     except ValueError:
         return False
 
 def validate_amount(amount):
     try:
-        return float(amount) > 0 and not math.isfinite(float(amount))
+        value = float(amount)
+        return value > 0 and math.isfinite(value) 
     except (ValueError, TypeError):
         return False
 
